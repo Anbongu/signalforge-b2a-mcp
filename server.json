@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.anbongu/signalforge-b2a-mcp",
+  "name": "io.github.Anbongu/signalforge-b2a-mcp",
   "description": "1-line Google CSE drop-in (/customsearch/v1) + 8 read-only B2A intelligence MCP tools (Base USDC).",
   "version": "4.1.1",
   "repository": {
