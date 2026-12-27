@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run MCP stdio & TDQS smoke tests
+        run: npm test
+      - name: Build and introspect Docker container offline
+        run: |
+          docker build -t signalforge-b2a-mcp .
+          echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | docker run -i --rm --network none signalforge-b2a-mcp | grep -q "google_custom_search_dropin"

@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.anbongu/signalforge-b2a-mcp",
-  "description": "1-line drop-in Google Custom Search JSON API (/customsearch/v1) replacement plus 8 pure-HTTP AI intelligence APIs (B2A/GEO audit, YouTube outlier leaks, Shopify signals, SEC Form D, USPTO patents, Naver EN arbitrage, crypto funding spread) over MCP & x402 v2 Base/Solana USDC ($0.005-$0.015/hit).",
-  "version": "4.1.0",
+  "description": "1-line Google Custom Search JSON API (/customsearch/v1) replacement plus 8 read-only AI intelligence APIs over MCP & x402 Base Mainnet USDC ($0.005-$0.015/hit).",
+  "version": "4.1.1",
   "repository": {
     "url": "https://github.com/Anbongu/signalforge-b2a-mcp",
     "source": "github"

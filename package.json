@@ -1,15 +1,33 @@
 {
   "name": "signalforge-b2a-mcp",
-  "version": "4.0.0",
-  "description": "Drop-in Google Custom Search JSON API (Jan 1 2027 sunset) replacement + 8-in-1 B2A Intelligence MCP & x402 v2 USDC Server",
+  "version": "4.1.1",
+  "description": "1-Line Google Custom Search JSON API (Jan 1 2027 sunset) drop-in replacement + 8-in-1 B2A Intelligence MCP & x402 v2 Base Mainnet USDC Server",
   "type": "module",
+  "main": "./bin/signalforge-mcp.mjs",
   "bin": {
     "signalforge-mcp": "./bin/signalforge-mcp.mjs"
+  },
+  "files": [
+    "bin/signalforge-mcp.mjs",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node bin/signalforge-mcp.mjs",
+    "test": "node --test test/mcp-smoke.test.mjs"
   },
   "keywords": [
     "mcp",
     "mcp-server",
+    "model-context-protocol",
     "x402",
+    "base-mainnet",
     "google-custom-search",
     "web-search-api",
     "shopify",
@@ -17,10 +35,14 @@
     "uspto",
     "ai-agents"
   ],
+  "author": "SignalForge <contentninja.official@gmail.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/Anbongu/signalforge-b2a-mcp.git"
   },
-  "homepage": "https://signalforge-b2a.vercel.app"
+  "bugs": {
+    "url": "https://github.com/Anbongu/signalforge-b2a-mcp/issues"
+  },
+  "homepage": "https://signalforge-b2a.vercel.app/migrate-google-cse"
 }
