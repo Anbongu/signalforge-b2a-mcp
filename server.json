@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.anbongu/signalforge-b2a-mcp",
+  "description": "8 pure-HTTP AI intelligence APIs (Google CSE sunset search replacement, B2A/GEO audit, YouTube outlier leaks, Shopify signals, SEC Form D, USPTO patents, Naver EN arbitrage, crypto funding spread) over MCP & x402 v2 Base/Solana USDC.",
+  "version": "4.0.0",
+  "repository": {
+    "url": "https://github.com/Anbongu/signalforge-b2a-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://signalforge-b2a.vercel.app/mcp"
+    }
+  ]
+}

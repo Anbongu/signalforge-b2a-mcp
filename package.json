@@ -1,0 +1,26 @@
+{
+  "name": "signalforge-b2a-mcp",
+  "version": "4.0.0",
+  "description": "Drop-in Google Custom Search JSON API (Jan 1 2027 sunset) replacement + 8-in-1 B2A Intelligence MCP & x402 v2 USDC Server",
+  "type": "module",
+  "bin": {
+    "signalforge-mcp": "./bin/signalforge-mcp.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "x402",
+    "google-custom-search",
+    "web-search-api",
+    "shopify",
+    "sec-edgar",
+    "uspto",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anbongu/signalforge-b2a-mcp.git"
+  },
+  "homepage": "https://signalforge-b2a.vercel.app"
+}

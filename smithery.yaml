@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      apiKey:
+        type: string
+        description: Optional SignalForge Pro API Key (omit for 3 free trial hits/day or x402 USDC)
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/signalforge-mcp.mjs'],
+      env: config.apiKey ? { SIGNALFORGE_API_KEY: config.apiKey } : { SIGNALFORGE_TRIAL: '1' }
+    })
