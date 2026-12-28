@@ -1,6 +1,8 @@
 # SignalForge 8-in-1 B2A Intelligence MCP & 1-Line Google CSE Drop-In
 
 [![Anbongu/signalforge-b2a-mcp MCP server](https://glama.ai/mcp/servers/Anbongu/signalforge-b2a-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Anbongu/signalforge-b2a-mcp/score)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-anbongu-signalforge-b2a-mcp-ed8eeedf/badge.svg)](https://www.tensorblock.co/mcp/servers/github-anbongu-signalforge-b2a-mcp-ed8eeedf)
+
 
 > **1-Line Drop-In Replacement for the Google Custom Search JSON API (`googleapis.com/customsearch/v1`, shutting down Jan 1, 2027)** plus 8 read-only B2A intelligence engines over **MCP JSON-RPC 2.0**, **OpenAPI 3.1**, and **x402 v2 Base Mainnet USDC** (`$0.005-$0.015/call`, `$0.00` on empty hits).
 
