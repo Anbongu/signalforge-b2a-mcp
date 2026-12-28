@@ -41,7 +41,7 @@ test('MCP stdio handshake, silent notifications, and offline 9-tool TDQS introsp
   // Exactly 5 responses for 5 requests (0 emitted for notifications/initialized)
   assert.equal(lines.length, 5);
   assert.equal(lines[0].id, 1);
-  assert.equal(lines[0].result.serverInfo.version, '4.1.1');
+  assert.equal(lines[0].result.serverInfo.version, '4.2.0');
   assert.equal(lines[1].id, 2);
   const tools = lines[2].result.tools;
   assert.equal(tools.length, 9);
@@ -53,4 +53,44 @@ test('MCP stdio handshake, silent notifications, and offline 9-tool TDQS introsp
   }
   assert.ok(lines[3].result.prompts.length >= 1);
   assert.ok(lines[4].result.resources.length >= 1);
+});
+
+test('CLI subcommands (--help, audit, cse-test) parse cleanly and format output without breaking MCP stdio', async () => {
+  const mod = await import('../bin/signalforge-mcp.mjs');
+  assert.deepEqual(mod.parseCliArgs([]), { mode: 'mcp' });
+  assert.deepEqual(mod.parseCliArgs(['audit', 'anua.us']), { mode: 'audit', target: 'anua.us' });
+  assert.deepEqual(mod.parseCliArgs(['cse-test', 'Model', 'Context']), { mode: 'cse-test', query: 'Model Context' });
+
+  const helpRes = await mod.runCliCommand(['--help']);
+  assert.equal(helpRes.exitCode, 0);
+  assert.ok(helpRes.stdout.includes('signalforge-b2a-mcp v4.2.0'));
+
+  const mockAuditFetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      ok: true,
+      domain: 'anua.us',
+      score: 58,
+      grade: 'C',
+      telemetry: { llmsStatus: 404, validJsonLdCount: 2, botMatrix: [{ bot: 'GPTBot', allowed: true }] },
+      leaks: [{ en: 'Missing /llms.txt' }]
+    })
+  });
+  const auditRes = await mod.runCliCommand(['audit', 'anua.us'], mockAuditFetch);
+  assert.equal(auditRes.exitCode, 0);
+  assert.ok(auditRes.stdout.includes('58/100'));
+  assert.ok(auditRes.stdout.includes('https://signalforge-store.vercel.app/?audit=anua.us'));
+
+  const mockCseFetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      kind: 'customsearch#search',
+      items: [{ title: 'MCP Spec', link: 'https://modelcontextprotocol.io' }]
+    })
+  });
+  const cseRes = await mod.runCliCommand(['cse-test', 'mcp'], mockCseFetch);
+  assert.equal(cseRes.exitCode, 0);
+  assert.ok(cseRes.stdout.includes('schema_match=true'));
 });

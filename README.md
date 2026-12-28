@@ -21,11 +21,22 @@ Swap ONLY the hostname while keeping your existing `q`, `num`, `cx`, `siteSearch
 + GET https://signalforge-b2a.vercel.app/customsearch/v1?key=AIza...&q=Model+Context+Protocol&num=5
 ```
 
-- **Python (`requests`)**: swap `https://www.googleapis.com/customsearch/v1` to `https://signalforge-b2a.vercel.app/customsearch/v1`.
-- **Node.js / TypeScript (`fetch`)**: swap the base URL only; `data.items` matches `customsearch#search`.
-- **LangChain (`GoogleSearchAPIWrapper`)**: route your search wrapper endpoint or use the `google_custom_search_dropin` MCP tool.
-- **n8n / Make**: replace only the URL host in your HTTP Request node.
-- **Pricing**: 5 free daily migration checks with any legacy `key=AIza...`, `$0.005 USDC` per hit via x402 on Base Mainnet (`eip155:8453`, `0xF8F8dc6f19d367F945ae086c73a88bfb7953f2BD`), or `$19` 30-day unlimited Pro key (card/invoice waitlist available for teams without a crypto wallet at `/migrate-google-cse`).
+- **Python (`requests` / `google-api-python-client`)**: [1-Line Python Guide](https://signalforge-b2a.vercel.app/migrate-google-cse/python-google-api-client)
+- **LangChain (`GoogleSearchAPIWrapper`)**: [1-Line LangChain Guide](https://signalforge-b2a.vercel.app/migrate-google-cse/langchain-google-search-wrapper)
+- **Node.js / TypeScript (`googleapis` / `fetch`)**: [1-Line Node.js Guide](https://signalforge-b2a.vercel.app/migrate-google-cse/nodejs-googleapis-customsearch)
+- **n8n / Make (`HTTP Request`)**: [1-Line n8n Guide](https://signalforge-b2a.vercel.app/migrate-google-cse/n8n-make-http-customsearch)
+- **LlamaIndex (`GoogleSearchToolSpec`)**: [1-Line LlamaIndex Guide](https://signalforge-b2a.vercel.app/migrate-google-cse/llamaindex-google-search-tool)
+- **Pricing**: 5 free daily migration checks with any legacy `key=AIza...`, `$0.005 USDC` per hit via x402 on Base Mainnet (`eip155:8453`, `0xF8F8dc6f19d367F945ae086c73a88bfb7953f2BD`), or instant `$19` 30-day unlimited Pro key via **Card / Apple Pay** at https://signalforge-b2a.vercel.app/migrate-google-cse.
+
+## 1-Command Terminal CLI (Zero Install)
+
+```bash
+# Audit any domain for AI-search crawler blocks, /llms.txt, and JSON-LD (+ README SVG badge)
+npx -y github:Anbongu/signalforge-b2a-mcp audit stripe.com
+
+# Test the 1-line Google Custom Search JSON API drop-in live from your terminal
+npx -y github:Anbongu/signalforge-b2a-mcp cse-test "Model Context Protocol"
+```
 
 ## 9 Mounted Read-Only MCP Tools
 

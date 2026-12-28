@@ -11,7 +11,7 @@
 import readline from 'node:readline';
 
 const SERVER_NAME = 'signalforge-b2a-mcp';
-const SERVER_VERSION = '4.1.1';
+const SERVER_VERSION = '4.2.0';
 const GATEWAY_ORIGIN = (process.env.SIGNALFORGE_GATEWAY_URL || 'https://signalforge-b2a.vercel.app').replace(/\/+$/, '');
 const MCP_ENDPOINT = process.env.SIGNALFORGE_MCP_URL || `${GATEWAY_ORIGIN}/mcp`;
 const API_KEY = process.env.SIGNALFORGE_API_KEY || '';
@@ -429,6 +429,77 @@ export async function handleJsonRpcMessage(msg) {
   return { jsonrpc: '2.0', id, error: { code: -32601, message: `Method not found: ${method}` } };
 }
 
+export function parseCliArgs(argv) {
+  const args = Array.isArray(argv) ? argv.filter((a) => typeof a === 'string') : [];
+  if (args.length === 0) return { mode: 'mcp' };
+  const cmd = args[0].trim().toLowerCase();
+  if (cmd === '--help' || cmd === '-h' || cmd === 'help') return { mode: 'help' };
+  if (cmd === 'audit') return { mode: 'audit', target: (args[1] || '').trim() };
+  if (cmd === 'cse-test') return { mode: 'cse-test', query: args.slice(1).join(' ').trim() };
+  return { mode: 'unknown', cmd };
+}
+
+export async function runCliCommand(argv, fetchFn = globalThis.fetch) {
+  const parsed = parseCliArgs(argv);
+  if (parsed.mode === 'help') {
+    return {
+      exitCode: 0,
+      stdout: [
+        `signalforge-b2a-mcp v${SERVER_VERSION} — MCP Server & 1-Line CLI`,
+        '',
+        'Usage:',
+        '  signalforge-mcp                                    Start MCP 2025-06-18 stdio server',
+        '  npx github:Anbongu/signalforge-b2a-mcp audit <domain>',
+        '                                                     Live AI-search & crawler audit + SVG badge',
+        '  npx github:Anbongu/signalforge-b2a-mcp cse-test "<query>"',
+        '                                                     Live Google CSE /customsearch/v1 drop-in test',
+        '',
+        'Docs & Instant $19 Card Key: https://signalforge-b2a.vercel.app/migrate-google-cse'
+      ].join('\n') + '\n'
+    };
+  }
+  if (parsed.mode === 'audit') {
+    if (!parsed.target) {
+      return { exitCode: 1, stderr: 'Usage: signalforge-mcp audit <domain>\n' };
+    }
+    const url = `https://signalforge-store.vercel.app/api/diagnose?mode=domain&target=${encodeURIComponent(parsed.target)}`;
+    const r = await fetchFn(url, { headers: { Accept: 'application/json', 'User-Agent': `signalforge-mcp/${SERVER_VERSION}` } });
+    const d = await r.json();
+    if (!r.ok || !d.ok) {
+      return { exitCode: 1, stderr: `Audit failed: ${d.error || r.status}\n` };
+    }
+    const bots = ((d.telemetry && d.telemetry.botMatrix) || []).map((b) => `${b.bot}:${b.allowed ? 'ALLOW' : 'BLOCKED'}`).join(' | ');
+    const leaks = (d.leaks || []).slice(0, 3).map((l, i) => `  ${i + 1}. ${l.en}`).join('\n');
+    const domEnc = encodeURIComponent(d.domain);
+    const out = [
+      `SignalForge AI-Search Audit — ${d.domain}`,
+      `Score: ${d.score}/100 (Grade ${d.grade}) | /llms.txt HTTP ${d.telemetry?.llmsStatus ?? '?'} | JSON-LD: ${d.telemetry?.validJsonLdCount ?? 0}`,
+      `Bots: ${bots}`,
+      leaks ? `Top Leaks:\n${leaks}` : 'Top Leaks: None detected',
+      `README Badge: [![AI-Agent Readiness](https://signalforge-store.vercel.app/api/badge?domain=${domEnc})](https://signalforge-store.vercel.app/?audit=${domEnc})`,
+      `Full Scorecard & $19 Tailored Fix ZIP (Card / Base USDC): https://signalforge-store.vercel.app/?audit=${domEnc}`
+    ].join('\n') + '\n';
+    return { exitCode: 0, stdout: out };
+  }
+  if (parsed.mode === 'cse-test') {
+    const q = parsed.query || 'Model Context Protocol authentication';
+    const t0 = Date.now();
+    const url = `${GATEWAY_ORIGIN}/customsearch/v1?q=${encodeURIComponent(q)}&num=3&key=AIzaCliMigrationTest`;
+    const r = await fetchFn(url, { headers: { Accept: 'application/json', 'User-Agent': `signalforge-mcp/${SERVER_VERSION}` } });
+    const ms = Date.now() - t0;
+    const d = await r.json();
+    const items = Array.isArray(d.items) ? d.items : [];
+    const lines = [
+      `SignalForge /customsearch/v1 Live Schema Test (${ms}ms)`,
+      `HTTP ${r.status} | kind=${d.kind || 'unknown'} | items=${items.length} | schema_match=${d.kind === 'customsearch#search'}`,
+      ...items.slice(0, 3).map((it, idx) => `  ${idx + 1}. ${it.title} — ${it.link}`),
+      `1-Line Host Swap & $19 30-Day Unlimited Card Key: ${GATEWAY_ORIGIN}/migrate-google-cse`
+    ].join('\n') + '\n';
+    return { exitCode: r.ok ? 0 : 1, stdout: lines };
+  }
+  return { exitCode: 1, stderr: `Unknown command: ${parsed.cmd}. Run with --help for usage.\n` };
+}
+
 function startStdioServer() {
   const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
   rl.on('line', async (line) => {
@@ -449,5 +520,19 @@ function startStdioServer() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('signalforge-mcp.mjs')) {
-  startStdioServer();
+  const cliArgs = process.argv.slice(2);
+  if (cliArgs.length > 0) {
+    runCliCommand(cliArgs)
+      .then((res) => {
+        if (res.stdout) process.stdout.write(res.stdout);
+        if (res.stderr) process.stderr.write(res.stderr);
+        process.exit(res.exitCode || 0);
+      })
+      .catch((err) => {
+        process.stderr.write(`CLI error: ${String(err)}\n`);
+        process.exit(1);
+      });
+  } else {
+    startStdioServer();
+  }
 }

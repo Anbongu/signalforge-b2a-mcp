@@ -1,6 +1,6 @@
 {
   "name": "signalforge-b2a-mcp",
-  "version": "4.1.1",
+  "version": "4.2.0",
   "description": "1-Line Google Custom Search JSON API (Jan 1 2027 sunset) drop-in replacement + 8-in-1 B2A Intelligence MCP & x402 v2 Base Mainnet USDC Server",
   "type": "module",
   "main": "./bin/signalforge-mcp.mjs",

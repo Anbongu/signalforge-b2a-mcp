@@ -2,6 +2,12 @@
 
 All notable changes to `signalforge-b2a-mcp` are documented in this file.
 
+## [4.2.0] - 2026-12-28
+
+### Added
+- Zero-install 1-command CLI modes (`audit <domain>` and `cse-test "<query>"`) alongside unchanged zero-egress MCP `2025-06-18` stdio mode.
+- Stack-specific Google CSE migration guides (Python, LangChain, Node.js, n8n, LlamaIndex) and instant $19 Card / Apple Pay 30-day unlimited Pro Key checkout alongside Base Mainnet x402 USDC.
+
 ## [4.1.1] - 2026-12-27
 
 ### Added
