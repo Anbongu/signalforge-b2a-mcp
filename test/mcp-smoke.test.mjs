@@ -41,7 +41,7 @@ test('MCP stdio handshake, silent notifications, and offline 9-tool TDQS introsp
   // Exactly 5 responses for 5 requests (0 emitted for notifications/initialized)
   assert.equal(lines.length, 5);
   assert.equal(lines[0].id, 1);
-  assert.equal(lines[0].result.serverInfo.version, '4.2.0');
+  assert.equal(lines[0].result.serverInfo.version, '4.3.0');
   assert.equal(lines[1].id, 2);
   const tools = lines[2].result.tools;
   assert.equal(tools.length, 9);
@@ -63,7 +63,7 @@ test('CLI subcommands (--help, audit, cse-test) parse cleanly and format output 
 
   const helpRes = await mod.runCliCommand(['--help']);
   assert.equal(helpRes.exitCode, 0);
-  assert.ok(helpRes.stdout.includes('signalforge-b2a-mcp v4.2.0'));
+  assert.ok(helpRes.stdout.includes('signalforge-b2a-mcp v4.3.0'));
 
   const mockAuditFetch = async () => ({
     ok: true,

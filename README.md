@@ -28,6 +28,14 @@ Swap ONLY the hostname while keeping your existing `q`, `num`, `cx`, `siteSearch
 - **LlamaIndex (`GoogleSearchToolSpec`)**: [1-Line LlamaIndex Guide](https://signalforge-b2a.vercel.app/migrate-google-cse/llamaindex-google-search-tool)
 - **Pricing**: 5 free daily migration checks with any legacy `key=AIza...`, `$0.005 USDC` per hit via x402 on Base Mainnet (`eip155:8453`, `0xF8F8dc6f19d367F945ae086c73a88bfb7953f2BD`), or instant `$19` 30-day unlimited Pro key via **Card / Apple Pay** at https://signalforge-b2a.vercel.app/migrate-google-cse.
 
+## Install as Agent Skill (Claude Code / Cursor / Codex / Agensi)
+
+```bash
+npx skills add Anbongu/signalforge-b2a-mcp
+```
+
+Portable skill manifest: [`skills/signalforge-b2a/SKILL.md`](skills/signalforge-b2a/SKILL.md).
+
 ## 1-Command Terminal CLI (Zero Install)
 
 ```bash

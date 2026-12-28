@@ -11,7 +11,7 @@
 import readline from 'node:readline';
 
 const SERVER_NAME = 'signalforge-b2a-mcp';
-const SERVER_VERSION = '4.2.0';
+const SERVER_VERSION = '4.3.0';
 const GATEWAY_ORIGIN = (process.env.SIGNALFORGE_GATEWAY_URL || 'https://signalforge-b2a.vercel.app').replace(/\/+$/, '');
 const MCP_ENDPOINT = process.env.SIGNALFORGE_MCP_URL || `${GATEWAY_ORIGIN}/mcp`;
 const API_KEY = process.env.SIGNALFORGE_API_KEY || '';
